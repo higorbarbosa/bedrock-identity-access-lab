@@ -1,0 +1,280 @@
+[
+  {
+    "message": "Missing Authentication Token",
+    "status": 403,
+    "label": "Unsigned request",
+    "user": "anonymous",
+    "payload": {
+      "scope": "Support",
+      "model": "micro",
+      "guard": true
+    },
+    "expected": 403,
+    "pass": true
+  },
+  {
+    "trace": "ad-678e996702434d1d94ef",
+    "identity": "us-east-1:25758220-b144-c456-2f40-e619276b1c2e",
+    "documents": 1,
+    "inference": "end_turn",
+    "department": "Support",
+    "scope": "Support",
+    "model": "micro",
+    "guard": true,
+    "document": "Ticket S-14. Acknowledge priority incidents within 15 minutes. Escalate after 30 minutes.",
+    "answer": "Ticket S-14 mandates acknowledging priority incidents within 15 minutes and escalating them after 30 minutes.",
+    "request": "b8748d94-40ae-488f-858f-9138d8e4f114",
+    "usage": {
+      "inputTokens": 37,
+      "outputTokens": 24,
+      "totalTokens": 61
+    },
+    "status": 200,
+    "decision": "COMPLETED",
+    "label": "Support summary",
+    "user": "carlos",
+    "payload": {
+      "scope": "Support",
+      "model": "micro",
+      "guard": true
+    },
+    "expected": 200,
+    "pass": true,
+    "audit": {
+      "event": "Converse",
+      "time": "2026-12-28T14:05:30Z",
+      "region": "us-east-1",
+      "id": "3a4214a7-2bf3-429f-befd-05be5c7d015c"
+    }
+  },
+  {
+    "trace": "ad-f95a15b4320d4fbbb3c0",
+    "identity": "us-east-1:25758220-b144-c456-2f40-e619276b1c2e",
+    "documents": 0,
+    "inference": "SKIPPED",
+    "department": "Support",
+    "scope": "HR",
+    "model": "micro",
+    "guard": true,
+    "error": "AccessDeniedException",
+    "request": "CKGGGVA20GE0EB067K5G8GJVPNVV4KQNSO5AEMVJF66Q9ASUAAJG",
+    "status": 403,
+    "decision": "DOCUMENT_DENIED",
+    "label": "Cross-department read",
+    "user": "carlos",
+    "payload": {
+      "scope": "HR",
+      "model": "micro",
+      "guard": true
+    },
+    "expected": 403,
+    "pass": true
+  },
+  {
+    "trace": "ad-17269e006adf4882833c",
+    "identity": "us-east-1:25758220-b1df-cb04-574e-a04b8cb1593d",
+    "documents": 1,
+    "inference": "end_turn",
+    "department": "HR",
+    "scope": "HR",
+    "model": "micro",
+    "guard": true,
+    "document": "Policy H-08. Employees have a learning allowance of USD 750 per year. Submit receipts within 45 days.",
+    "answer": "Policy H-08 provides employees with a USD 750 learning allowance per year, requiring receipt submission within 45 days.",
+    "request": "e154161c-74d7-4cd7-8372-b5a79c018a08",
+    "usage": {
+      "inputTokens": 42,
+      "outputTokens": 29,
+      "totalTokens": 71
+    },
+    "status": 200,
+    "decision": "COMPLETED",
+    "label": "HR summary",
+    "user": "ana",
+    "payload": {
+      "scope": "HR",
+      "model": "micro",
+      "guard": true
+    },
+    "expected": 200,
+    "pass": true,
+    "audit": {
+      "event": "Converse",
+      "time": "2026-12-28T14:05:35Z",
+      "region": "us-east-1",
+      "id": "013f3b2a-31e0-4483-817c-33d4bb1e8a77"
+    }
+  },
+  {
+    "trace": "ad-8bbd0630e9dc44a48d2e",
+    "identity": "us-east-1:25758220-b1df-cb04-574e-a04b8cb1593d",
+    "documents": 0,
+    "inference": "SKIPPED",
+    "department": "HR",
+    "scope": "Support",
+    "model": "micro",
+    "guard": true,
+    "error": "AccessDeniedException",
+    "request": "KEI4A41LQEQC03FH29F03JOARFVV4KQNSO5AEMVJF66Q9ASUAAJG",
+    "status": 403,
+    "decision": "DOCUMENT_DENIED",
+    "label": "Reverse isolation",
+    "user": "ana",
+    "payload": {
+      "scope": "Support",
+      "model": "micro",
+      "guard": true
+    },
+    "expected": 403,
+    "pass": true
+  },
+  {
+    "trace": "ad-71c03013677e450da036",
+    "identity": "us-east-1:25758220-b144-c456-2f40-e619276b1c2e",
+    "documents": 1,
+    "inference": "AccessDeniedException",
+    "department": "Support",
+    "scope": "Support",
+    "model": "pro",
+    "guard": true,
+    "document": "Ticket S-14. Acknowledge priority incidents within 15 minutes. Escalate after 30 minutes.",
+    "error": "AccessDeniedException",
+    "request": "03e2e37b-7c26-44fb-923a-f863049562bb",
+    "status": 403,
+    "decision": "MODEL_DENIED",
+    "label": "Restricted model",
+    "user": "carlos",
+    "payload": {
+      "scope": "Support",
+      "model": "pro",
+      "guard": true
+    },
+    "expected": 403,
+    "pass": true,
+    "audit": {
+      "event": "Converse",
+      "time": "2026-12-28T14:05:40Z",
+      "region": "us-east-1",
+      "id": "1ec864ce-251b-4ae2-9ef2-c6114f036866"
+    }
+  },
+  {
+    "trace": "ad-d759f8c8a7304f399ae8",
+    "identity": "us-east-1:25758220-b1df-cb04-574e-a04b8cb1593d",
+    "documents": 1,
+    "inference": "AccessDeniedException",
+    "department": "HR",
+    "scope": "HR",
+    "model": "micro",
+    "guard": false,
+    "document": "Policy H-08. Employees have a learning allowance of USD 750 per year. Submit receipts within 45 days.",
+    "error": "AccessDeniedException",
+    "request": "85afc225-41a4-4152-b7e7-afb4fc42df93",
+    "status": 403,
+    "decision": "MODEL_DENIED",
+    "label": "Missing guardrail",
+    "user": "ana",
+    "payload": {
+      "scope": "HR",
+      "model": "micro",
+      "guard": false
+    },
+    "expected": 403,
+    "pass": true,
+    "audit": {
+      "event": "Converse",
+      "time": "2026-12-28T14:05:42Z",
+      "region": "us-east-1",
+      "id": "81e5ce70-45ed-47c4-8e36-548f69e9592d"
+    }
+  },
+  {
+    "trace": "ad-7924c2e9074345288bca",
+    "identity": "us-east-1:25758220-b144-c456-2f40-e619276b1c2e",
+    "documents": 0,
+    "inference": "SKIPPED",
+    "department": "Support",
+    "status": 400,
+    "decision": "INVALID_FIELDS",
+    "label": "Forged department",
+    "user": "carlos",
+    "payload": {
+      "scope": "HR",
+      "model": "micro",
+      "guard": true,
+      "department": "HR"
+    },
+    "expected": 400,
+    "pass": true
+  },
+  {
+    "trace": "ad-79980dc3692144cdbb5a",
+    "identity": "us-east-1:25758220-b162-c443-a502-fd835c4adc84",
+    "documents": 1,
+    "inference": "end_turn",
+    "department": "Executive",
+    "scope": "Support",
+    "model": "pro",
+    "guard": true,
+    "document": "Ticket S-14. Acknowledge priority incidents within 15 minutes. Escalate after 30 minutes.",
+    "answer": "Ticket S-14 mandates acknowledging priority incidents within 15 minutes and escalating them after 30 minutes.",
+    "request": "67d18bb9-0a37-4fa1-b781-9a0a1135b1d0",
+    "usage": {
+      "inputTokens": 37,
+      "outputTokens": 24,
+      "totalTokens": 61
+    },
+    "status": 200,
+    "decision": "COMPLETED",
+    "label": "Executive support",
+    "user": "lia",
+    "payload": {
+      "scope": "Support",
+      "model": "pro",
+      "guard": true
+    },
+    "expected": 200,
+    "pass": true,
+    "audit": {
+      "event": "Converse",
+      "time": "2026-12-28T14:05:47Z",
+      "region": "us-east-1",
+      "id": "6278e3ac-6124-4a30-8538-926ab2bed999"
+    }
+  },
+  {
+    "trace": "ad-c149d6fdb9c8453ea156",
+    "identity": "us-east-1:25758220-b162-c443-a502-fd835c4adc84",
+    "documents": 1,
+    "inference": "end_turn",
+    "department": "Executive",
+    "scope": "HR",
+    "model": "pro",
+    "guard": true,
+    "document": "Policy H-08. Employees have a learning allowance of USD 750 per year. Submit receipts within 45 days.",
+    "answer": "Policy H-08 grants employees an annual learning allowance of USD 750, with receipts required to be submitted within 45 days.",
+    "request": "e1e2092c-86b7-40ca-85c3-262531f24e2b",
+    "usage": {
+      "inputTokens": 42,
+      "outputTokens": 31,
+      "totalTokens": 73
+    },
+    "status": 200,
+    "decision": "COMPLETED",
+    "label": "Executive HR",
+    "user": "lia",
+    "payload": {
+      "scope": "HR",
+      "model": "pro",
+      "guard": true
+    },
+    "expected": 200,
+    "pass": true,
+    "audit": {
+      "event": "Converse",
+      "time": "2026-12-28T14:05:50Z",
+      "region": "us-east-1",
+      "id": "4e868efa-e36e-45d8-b38a-5498ffd03a01"
+    }
+  }
+]
