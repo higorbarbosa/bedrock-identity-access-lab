@@ -1,4 +1,4 @@
-# Acesso federado ao Amazon Bedrock com Amazon Cognito, tags de sessão do IAM e CloudTrail
+# Hands-on | Acesso federado ao Amazon Bedrock com Amazon Cognito, tags de sessão do IAM e CloudTrail
 
 [English](README.md) · **AccessDesk** · AIP-C01 · Task 2.3 · Skill 2.3.3
 
