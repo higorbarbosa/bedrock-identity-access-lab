@@ -4,9 +4,13 @@
 
 Um assistente interno costuma começar com uma tarefa simples. Antes de responder a um colega, alguém precisa localizar uma regra em um documento e resumir o que ela diz. Quando várias equipes passam a usar o mesmo assistente, a resposta também depende de quem fez a pergunta.
 
-Na nossa empresa fictícia, Carlos atende chamados prioritários, Ana cuida dos benefícios de capacitação e Lia acompanha as duas equipes. Carlos precisa saber quando escalar um chamado. Ana quer conferir o limite de reembolso. O que acontece se Carlos selecionar os documentos de RH na mesma aplicação?
+## Conhecendo o AccessDesk
 
-Vamos executar dez requisições no AccessDesk. Primeiro, acompanharemos uma delas do login ao resumo. Depois, vamos mudar um campo por vez. Duas chamadas podem retornar HTTP 403 e só uma delas chegar ao Amazon Bedrock. Como distinguir as duas?
+O AccessDesk é um assistente interno que consulta documentos da empresa para responder a dúvidas dos funcionários. Duas pessoas podem entrar na mesma aplicação e ter acesso a conteúdos diferentes.
+
+Carlos precisa saber o prazo para escalar um chamado prioritário. Ana consulta o limite de reembolso de cursos. Lia supervisiona as duas equipes. O que deve acontecer se Carlos selecionar a coleção de RH?
+
+Vamos executar dez consultas e seguir uma delas desde o login até a resposta. Duas tentativas devolvem HTTP 403, mas só uma chega ao Bedrock. Os registros vão mostrar onde cada tentativa foi interrompida.
 
 #### Conhecendo a estrutura do projeto
 
@@ -15,7 +19,9 @@ Vamos executar dez requisições no AccessDesk. Primeiro, acompanharemos uma del
 ├─ 📄 [`stack.py`](stack.py) — define funções e pools<br>
 └─ 📄 [`worker.py`](worker.py) — identifica quem fez a chamada
 
-☁️ **O que será criado** · `lab.py deploy` — Os pools do Cognito e as funções IAM fornecem credenciais temporárias. O API Gateway autentica as chamadas e a Lambda consulta o DynamoDB para verificar o acesso.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py deploy`. Os pools do Cognito e as funções IAM fornecem credenciais temporárias. O API Gateway autentica as chamadas e a Lambda consulta o DynamoDB para verificar o acesso.
 
 **30–45 minutos · us-east-1 · laboratório independente.** O cliente Python faz as chamadas reais no CloudShell. O painel HTML interativo permite explorar os resultados offline. Para estudar sem custos, baixe o repositório, execute `python3 dashboard.py sample.json` na raiz e abra `accessdesk.html`.
 

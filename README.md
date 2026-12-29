@@ -4,9 +4,13 @@
 
 Internal assistants often start with a simple job. Someone needs a short answer from a long policy before replying to a colleague. Once several departments share the assistant, the same question can have a different answer depending on who signs in.
 
-At our fictional company, Carlos handles priority tickets, Ana manages training benefits and Lia oversees both teams. Carlos needs the escalation deadline. Ana needs the reimbursement limit. What happens if Carlos selects the HR collection in the same application?
+## Meet AccessDesk
 
-Run ten requests through AccessDesk. Follow one from sign-in to the generated summary, then change one input at a time. Two requests can both return HTTP 403 even though only one reached Amazon Bedrock. You will see how to tell them apart.
+AccessDesk is an internal assistant that answers employee questions using company documents. Two people can sign in to the same application and have access to different collections.
+
+Carlos needs the deadline for escalating a priority ticket. Ana looks up the training reimbursement limit. Lia oversees both teams. What should happen if Carlos selects the HR collection?
+
+We’ll run ten requests and follow one from sign-in to the answer. Two requests return HTTP 403, but only one reaches Bedrock. The audit trail will show where each request stopped.
 
 #### Explore the project
 
@@ -15,7 +19,9 @@ Run ten requests through AccessDesk. Follow one from sign-in to the generated su
 ├─ 📄 [`stack.py`](stack.py) — defines roles and pools<br>
 └─ 📄 [`worker.py`](worker.py) — resolves caller identity
 
-☁️ **What gets created** · `lab.py deploy` — Cognito pools and IAM roles issue scoped credentials. API Gateway authenticates requests and Lambda checks access using DynamoDB.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py deploy`. Cognito pools and IAM roles issue scoped credentials. API Gateway authenticates requests and Lambda checks access using DynamoDB.
 
 **30–45 minutes · us-east-1 · standalone.** The Python client runs live in CloudShell. The interactive HTML viewer replays your results offline. For a free walkthrough, download the repository and run `python3 dashboard.py sample.json` in its root. Open `accessdesk.html`.
 
