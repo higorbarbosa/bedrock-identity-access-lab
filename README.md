@@ -8,6 +8,15 @@ At our fictional company, Carlos handles priority tickets, Ana manages training 
 
 Run ten requests through AccessDesk. Follow one from sign-in to the generated summary, then change one input at a time. Two requests can both return HTTP 403 even though only one reached Amazon Bedrock. You will see how to tell them apart.
 
+#### Explore the project
+
+📂 **bedrock-identity-access-lab/**<br>
+├─ 📄 [`tests.py`](tests.py) — local checks<br>
+├─ 📄 [`stack.py`](stack.py) — defines roles and pools<br>
+└─ 📄 [`worker.py`](worker.py) — resolves caller identity
+
+☁️ **What gets created** · `lab.py deploy` — Cognito pools and IAM roles issue scoped credentials. API Gateway authenticates requests and Lambda checks access using DynamoDB.
+
 **30–45 minutes · us-east-1 · standalone.** The Python client runs live in CloudShell. The interactive HTML viewer replays your results offline. For a free walkthrough, download the repository and run `python3 dashboard.py sample.json` in its root. Open `accessdesk.html`.
 
 ![The ten checks include four summaries and six expected refusals.](images/shot1.png)
@@ -58,6 +67,12 @@ flowchart LR
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-identity-access-lab.git ad233
 cd ad233
+ls -1
+```
+
+Check that the listing includes `tests.py`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 python3 tests.py -v
 python3 -u lab.py deploy
 ```

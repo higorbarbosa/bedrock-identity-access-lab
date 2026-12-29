@@ -8,6 +8,15 @@ Na nossa empresa fictícia, Carlos atende chamados prioritários, Ana cuida dos 
 
 Vamos executar dez requisições no AccessDesk. Primeiro, acompanharemos uma delas do login ao resumo. Depois, vamos mudar um campo por vez. Duas chamadas podem retornar HTTP 403 e só uma delas chegar ao Amazon Bedrock. Como distinguir as duas?
 
+#### Conhecendo a estrutura do projeto
+
+📂 **bedrock-identity-access-lab/**<br>
+├─ 📄 [`tests.py`](tests.py) — testes locais<br>
+├─ 📄 [`stack.py`](stack.py) — define funções e pools<br>
+└─ 📄 [`worker.py`](worker.py) — identifica quem fez a chamada
+
+☁️ **O que será criado** · `lab.py deploy` — Os pools do Cognito e as funções IAM fornecem credenciais temporárias. O API Gateway autentica as chamadas e a Lambda consulta o DynamoDB para verificar o acesso.
+
 **30–45 minutos · us-east-1 · laboratório independente.** O cliente Python faz as chamadas reais no CloudShell. O painel HTML interativo permite explorar os resultados offline. Para estudar sem custos, baixe o repositório, execute `python3 dashboard.py sample.json` na raiz e abra `accessdesk.html`.
 
 ![Os dez testes incluem quatro resumos e seis recusas esperadas.](images/shot1.png)
@@ -58,6 +67,12 @@ flowchart LR
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-identity-access-lab.git ad233
 cd ad233
+ls -1
+```
+
+Confira se a listagem inclui `tests.py`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 python3 tests.py -v
 python3 -u lab.py deploy
 ```
